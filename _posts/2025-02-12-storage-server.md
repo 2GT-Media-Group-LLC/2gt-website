@@ -2,7 +2,7 @@
 layout: post
 title: Building My Own Storage Server - A DIY Journey
 subtitle: Each post also has a subtitle
-categories: markdown
+categories: [Homelab]
 date: 2025-02-12
 author: 2GT_Rich
 banner: https://img.youtube.com/vi/lPkQy5x_qDc/maxresdefault.jpg

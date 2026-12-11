@@ -3,7 +3,7 @@ layout: post
 title: "The Minisforum NAB9 Plus: The Perfect Starter Homelab Server?"
 date: 2025-06-07
 author: 2GT_Rich
-categories: markdown
+categories: [Homelab]
 banner: https://img.youtube.com/vi/J1Mp87HDl4k/maxresdefault.jpg
 tags: [mini pc, hardware, virtualization]
 ---

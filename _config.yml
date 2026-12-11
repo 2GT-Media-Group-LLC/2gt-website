@@ -250,6 +250,16 @@ markdown: kramdown
 kramdown:
   input: GFM
 
+# Cloudflare reads redirect rules from _redirects; Jekyll skips files that
+# start with "_" unless they're listed here.
+include:
+  - _redirects
+
+# The theme's stylesheets use Sass features deprecated for Dart Sass 3.0.
+# jekyll-sass-converter holds us on Sass 1.x, so these are noise for now.
+sass:
+  silence_deprecations: [import, global-builtin, color-functions]
+
 plugins:
   - jekyll-feed
   - jekyll-seo-tag

@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "Nutanix’s Big Shift: Disaggregated Storage Is (Finally) Here – But There’s a Catch"
-categories: markdown
+categories: [Virtualization, Infrastructure]
 date: 2025-05-15
 author: 2GT_Rich
 banner: https://img.youtube.com/vi/48unJcB_Nuc/maxresdefault.jpg
