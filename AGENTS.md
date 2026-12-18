@@ -134,9 +134,3 @@ banner:
   `<script>` blocks from outside sources into posts or `assets/data/`.
 - Be careful with changes to `.github/workflows/`. A workflow change can leak
   secrets or change what gets deployed, so flag it clearly for human review.
-
-## Other agent files
-
-`.github/copilot-instructions.md` and `.github/agents/ChatGPT.agent.md` hold
-older, tool-specific guidance. If they conflict with this file, this file
-wins.
