@@ -6,7 +6,9 @@
   {% assign seed = include.seed %}
 {% endif %}
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/geopattern/1.2.3/js/geopattern.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/geopattern/1.2.3/js/geopattern.min.js"
+  integrity="sha512-c7Y6KfJjhBQFWf05axoxmqAnU0tFH0LC6rr0baLOizCaOE0MI5tsFli83DJpOe3b36MLXVgAaQ7Q4eD1T+U5vQ=="
+  crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 <script>
   function setRandomBgImage(selector, seed) {
     var pattern = GeoPattern.generate(seed);

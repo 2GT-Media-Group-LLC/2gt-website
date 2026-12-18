@@ -8,6 +8,11 @@ on:
       - 'v*.*.*'
   workflow_dispatch:
 
+# The job only reads the repository; it publishes to Docker Hub with its own
+# secrets, so the GitHub token needs nothing beyond read access to contents.
+permissions:
+  contents: read
+
 jobs:
   build:
     runs-on: ubuntu-latest
