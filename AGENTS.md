@@ -19,9 +19,12 @@ bundle exec jekyll serve                              # local preview at http://
 JEKYLL_ENV=production bundle exec jekyll build        # production build into _site/
 ```
 
-- CI builds with **Ruby 2.7** (`.github/workflows/2gt-deploy-site.yml`). Newer
-  Rubies may need extra gems, such as `webrick` for `jekyll serve` on Ruby 3+.
-  Don't add those gems to the gemspec just to make a local build work.
+- The Cloudflare build uses the Ruby version pinned in `.ruby-version`
+  (3.4.11). The Docker workflow (`.github/workflows/2gt-deploy-site.yml`) still
+  sets up Ruby 2.7. A change has to build on both.
+- Gems that newer Rubies dropped from their defaults, such as `bigdecimal` and
+  `ostruct`, go in the `Gemfile` with a comment explaining why, not in the
+  gemspec.
 - There is no test suite. The check is a clean `jekyll build` with no Liquid
   errors, plus a look at the changed pages in `jekyll serve`.
 - If Ruby or Bundler isn't available on the machine, say so. Don't claim the
@@ -53,6 +56,7 @@ unless a human asks you to.
 | `assets/images/`, `assets/videos/` | Static media |
 | `assets/data/` | Standalone published artifacts linked from posts (interactive HTML dashboards, CSV datasets) |
 | `_config.yml` | Site settings, nav (`header_pages`), plugins, analytics |
+| `_redirects` | Cloudflare 301 rules for moved URLs. It's listed under `include:` in `_config.yml` so Jekyll copies it into `_site/`. Add a rule here when you rename a post or change its categories, because both change its URL |
 | `_examples/` | Old theme samples (`.bak`), not built |
 | `_site/` | **Build output. Never edit or commit it** (it's gitignored) |
 
