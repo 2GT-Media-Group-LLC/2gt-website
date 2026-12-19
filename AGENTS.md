@@ -19,9 +19,12 @@ bundle exec jekyll serve                              # local preview at http://
 JEKYLL_ENV=production bundle exec jekyll build        # production build into _site/
 ```
 
-- The Cloudflare build uses the Ruby version pinned in `.ruby-version`
-  (3.4.11). The Docker workflow (`.github/workflows/2gt-deploy-site.yml`) still
-  sets up Ruby 2.7. A change has to build on both.
+- Both builds use the Ruby version pinned in `.ruby-version` (3.4.11): the
+  Cloudflare build, and the Docker workflow
+  (`.github/workflows/2gt-deploy-site.yml`), where `ruby/setup-ruby` reads
+  the same file. Change the Ruby version there, not in the workflow.
+- Actions in `.github/workflows/` are pinned to full commit SHAs with the
+  release in a trailing comment. Keep it that way when you bump one.
 - Gems that newer Rubies dropped from their defaults, such as `bigdecimal` and
   `ostruct`, go in the `Gemfile` with a comment explaining why, not in the
   gemspec.
