@@ -57,6 +57,8 @@ unless a human asks you to.
 | `assets/data/` | Standalone published artifacts linked from posts (interactive HTML dashboards, CSV datasets) |
 | `_config.yml` | Site settings, nav (`header_pages`), plugins, analytics |
 | `_redirects` | Cloudflare 301 rules for moved URLs. It's listed under `include:` in `_config.yml` so Jekyll copies it into `_site/`. Add a rule here when you rename a post or change its categories, because both change its URL |
+| `_headers` | Cloudflare security headers (HSTS, CSP, framing…), copied into `_site/` like `_redirects`. Keep it in step with `docker/security-headers.conf`, which sets the same headers on the nginx image |
+| `docker/` | nginx config the `Dockerfile` copies into the image. Listed under `exclude:` in `_config.yml`, along with the other repo files that shouldn't be published |
 | `_examples/` | Old theme samples (`.bak`), not built |
 | `_site/` | **Build output. Never edit or commit it** (it's gitignored) |
 

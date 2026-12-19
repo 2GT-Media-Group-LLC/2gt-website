@@ -225,13 +225,9 @@ header_pages:
 # disqus:
 #   shortname: "Your Disqus username"
 
-# Gitment comments
-# gitment:
-#   username: "Your GitHub username"
-#   repo: "The repo to store comments"
-#   client_id: "Your client ID"
-#   client_secret: "Your client secret"
-#   redirect_uri: "Your redirect url"   # If you use a custom domain name
+# Gitment comments were removed: Gitment is unmaintained and puts the GitHub
+# OAuth client secret in every page. Use Utterances (below) for GitHub-backed
+# comments instead.
 
 # Utterances comments
 # See https://utteranc.es/
@@ -250,10 +246,21 @@ markdown: kramdown
 kramdown:
   input: GFM
 
-# Cloudflare reads redirect rules from _redirects; Jekyll skips files that
-# start with "_" unless they're listed here.
+# Cloudflare reads redirect rules from _redirects and response headers from
+# _headers; Jekyll skips files that start with "_" unless they're listed here.
 include:
   - _redirects
+  - _headers
+
+# Repository and build files that shouldn't be published with the site.
+# Jekyll 4 adds its own defaults (Gemfile, vendor, node_modules…) to this list.
+exclude:
+  - AGENTS.md
+  - README.md
+  - Dockerfile
+  - docker/
+  - wrangler.jsonc
+  - jekyll-theme-yat.gemspec
 
 # The theme's stylesheets use Sass features deprecated for Dart Sass 3.0.
 # jekyll-sass-converter holds us on Sass 1.x, so these are noise for now.
