@@ -22,16 +22,21 @@
       return menu.style.display = "none";
     }
 
-    // Generate post menu
-    var menuHTML = '';
+    // Generate post menu. Build it with DOM methods rather than an HTML
+    // string, so that heading text is always treated as text, never markup.
+    var menuList = document.createElement('ul');
     for (var i = 0; i < headings.length; i++) {
       var h = headings[i];
-      menuHTML += (
-        '<li class="h-' + h.tagName.toLowerCase() + '">'
-        + '<a href="#h-' + h.getAttribute('id') + '">' + h.textContent + '</a></li>');
+      var li = document.createElement('li');
+      li.className = 'h-' + h.tagName.toLowerCase();
+      var link = document.createElement('a');
+      link.setAttribute('href', '#h-' + h.getAttribute('id'));
+      link.textContent = h.textContent;
+      li.appendChild(link);
+      menuList.appendChild(li);
     }
 
-    menuContent.innerHTML = '<ul>' + menuHTML + '</ul>';
+    menuContent.replaceChildren(menuList);
 
     // The header element
     var header = document.querySelector('header.site-header');

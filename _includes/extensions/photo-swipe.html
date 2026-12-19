@@ -1,9 +1,15 @@
 <script
-  src="//cdnjs.cloudflare.com/ajax/libs/photoswipe/5.3.7/umd/photoswipe-lightbox.umd.min.js" async></script>
+  src="https://cdnjs.cloudflare.com/ajax/libs/photoswipe/5.3.7/umd/photoswipe-lightbox.umd.min.js"
+  integrity="sha512-FnKOkPgS1Tuaj+nqGQkX8XsDa1VBvXVe2VbGTFhQY3h1sUxj03bg1tXZ/e5wIbdJQbsHYjfO8pxHsXMje/k9ug=="
+  crossorigin="anonymous" referrerpolicy="no-referrer" async></script>
 <script
-  src="//cdnjs.cloudflare.com/ajax/libs/photoswipe/5.3.7/umd/photoswipe.umd.min.js" async></script>
+  src="https://cdnjs.cloudflare.com/ajax/libs/photoswipe/5.3.7/umd/photoswipe.umd.min.js"
+  integrity="sha512-cSn2pWcOuVAjT5DHH4TUKO2rnw6ZKAuNdQ4Ztw/xReg9HhWxVH3UdJW527J6mMuMLFo43Xb8LwAJAmeK7kuBgw=="
+  crossorigin="anonymous" referrerpolicy="no-referrer" async></script>
 <link
-  href="//cdnjs.cloudflare.com/ajax/libs/photoswipe/5.3.7/photoswipe.min.css"
+  href="https://cdnjs.cloudflare.com/ajax/libs/photoswipe/5.3.7/photoswipe.min.css"
+  integrity="sha512-LFWtdAXHQuwUGH9cImO9blA3a3GfQNkpF2uRlhaOpSbDevNyK1rmAjs13mtpjvWyi+flP7zYWboqY+8Mkd42xA=="
+  crossorigin="anonymous" referrerpolicy="no-referrer"
   rel="stylesheet"
 />
 <style>
@@ -55,20 +61,27 @@
       return;
     }
 
+    // Wrap each image in a link with DOM methods rather than by rebuilding
+    // its HTML, so that alt text, captions and URLs are never parsed as markup.
     imgEls.forEach((imgEl) => {
-      imgEl.outerHTML = `
-      <a class="photo-swipe"
-        href="${imgEl.src}"
-        data-pswp-width="${
-          Math.max(imgEl.naturalWidth, imgEl.width) * options.photo_scale
-        }"
-        data-pswp-height="${
-          Math.max(imgEl.naturalHeight, imgEl.height) * options.photo_scale
-        }"
-        data-pswp-caption="${imgEl.getAttribute("caption") || imgEl.alt}"
-        target="_blank">
-        ${imgEl.outerHTML}
-      </a>`;
+      const link = document.createElement("a");
+      link.className = "photo-swipe";
+      link.href = imgEl.src;
+      link.target = "_blank";
+      link.setAttribute(
+        "data-pswp-width",
+        Math.max(imgEl.naturalWidth, imgEl.width) * options.photo_scale
+      );
+      link.setAttribute(
+        "data-pswp-height",
+        Math.max(imgEl.naturalHeight, imgEl.height) * options.photo_scale
+      );
+      link.setAttribute(
+        "data-pswp-caption",
+        imgEl.getAttribute("caption") || imgEl.alt
+      );
+      imgEl.parentNode.insertBefore(link, imgEl);
+      link.appendChild(imgEl);
     });
 
     // Initialize PhotoSwipe 5
