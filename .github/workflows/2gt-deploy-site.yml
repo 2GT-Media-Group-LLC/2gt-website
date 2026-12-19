@@ -16,15 +16,23 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
 
     steps:
+    # Third-party actions are pinned to full commit SHAs, so a moved or
+    # compromised tag can't change what runs here. The comment after each SHA
+    # is the release it came from; bump both together.
     - name: Checkout repository
-      uses: actions/checkout@v4
-
-    - name: Set up Ruby
-      uses: ruby/setup-ruby@v1
+      uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
       with:
-        ruby-version: '2.7'
+        # Nothing later needs git credentials, so don't leave the token in
+        # .git/config for the gem install and build steps to read.
+        persist-credentials: false
+
+    # With no ruby-version input, setup-ruby reads .ruby-version, so CI builds
+    # on the same Ruby as Cloudflare.
+    - name: Set up Ruby
+      uses: ruby/setup-ruby@d04e0ade5751d863a3a446549819cebffb0a6973 # v1.349.0
 
     - name: Install dependencies
       run: bundle install
@@ -32,32 +40,50 @@ jobs:
     - name: Build Jekyll site
       run: JEKYLL_ENV=production bundle exec jekyll b
 
+    # Values that come from outside the script (the ref name and secrets) are
+    # passed through env and quoted, never pasted into the shell with ${{ }}.
+    - name: Work out the image tags
+      env:
+        DOCKERHUB_USERNAME: ${{ secrets.DOCKERHUB_USERNAME }}
+      run: |
+        # Docker tags allow [A-Za-z0-9_.-], start with a letter, digit or
+        # underscore, and are at most 128 characters long.
+        tag="${GITHUB_REF_NAME//[^A-Za-z0-9_.-]/-}"
+        if [[ ! "$tag" =~ ^[A-Za-z0-9_][A-Za-z0-9_.-]{0,127}$ ]]; then
+          echo "::error::Can't make a Docker tag from ref '${GITHUB_REF_NAME}'"
+          exit 1
+        fi
+
+        image="${DOCKERHUB_USERNAME}/2gt_website"
+        echo "IMAGE=${image}" >> "$GITHUB_ENV"
+        echo "REF_TAG=${tag}" >> "$GITHUB_ENV"
+
+        # Only main and release tags move :latest. A manual run from another
+        # branch publishes :<branch> only.
+        if [[ "$GITHUB_REF" == refs/heads/main || "$GITHUB_REF" =~ ^refs/tags/v[0-9]+\.[0-9]+\.[0-9]+ ]]; then
+          echo "PUSH_LATEST=true" >> "$GITHUB_ENV"
+        else
+          echo "PUSH_LATEST=false" >> "$GITHUB_ENV"
+        fi
+
+    - name: Build Docker image
+      run: |
+        docker build -t "${IMAGE}:${REF_TAG}" .
+        if [[ "$PUSH_LATEST" == true ]]; then
+          docker tag "${IMAGE}:${REF_TAG}" "${IMAGE}:latest"
+        fi
+
+    # Log in only now, after the gem install and builds, so the Docker Hub
+    # credentials aren't on disk while third-party code runs.
     - name: Login to DockerHub
-      uses: docker/login-action@v3.3.0
+      uses: docker/login-action@c94ce9fb468520275223c153574b00df6fe4bcc9 # v3.7.0
       with:
         username: ${{ secrets.DOCKERHUB_USERNAME }}
         password: ${{ secrets.DOCKERHUB_TOKEN }}
 
-    - name: Get the branch or tag name
-      id: ref_name
-      run: |
-        if [[ "${GITHUB_REF}" == refs/heads/* ]]; then
-          echo "ref_name=${GITHUB_REF#refs/heads/}" >> $GITHUB_ENV
-        elif [[ "${GITHUB_REF}" == refs/tags/* ]]; then
-          echo "ref_name=${GITHUB_REF#refs/tags/}" >> $GITHUB_ENV
-        else
-          echo "Invalid GITHUB_REF: ${GITHUB_REF}"
-          exit 1
-        fi
-
-    - name: Build Docker image
-      run: docker build -t ${{ secrets.DOCKERHUB_USERNAME }}/2gt_website:latest -t ${{ secrets.DOCKERHUB_USERNAME }}/2gt_website:${{ env.ref_name }} .
-      env:
-        ref_name: ${{ env.ref_name }}
-
     - name: Push Docker image
-      env:
-        ref_name: ${{ env.ref_name }}
       run: |
-        docker push ${{ secrets.DOCKERHUB_USERNAME }}/2gt_website:${{ env.ref_name }}
-        docker push ${{ secrets.DOCKERHUB_USERNAME }}/2gt_website:latest
+        docker push "${IMAGE}:${REF_TAG}"
+        if [[ "$PUSH_LATEST" == true ]]; then
+          docker push "${IMAGE}:latest"
+        fi
