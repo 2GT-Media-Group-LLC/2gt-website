@@ -1,14 +1,14 @@
 <link rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/10.1.1/styles/default.min.css"
-      integrity="sha512-kZqGbhf9JTB4bVJ0G8HCkqmaPcRgo88F0dneK30yku5Y/dep7CZfCnNml2Je/sY4lBoqoksXz4PtVXS4GHSUzQ=="
+      href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.13.0/styles/default.min.css"
+      integrity="sha512-hasIneQUHlh06VNBe7f6ZcHmeRTLIaQWFd43YriJ0UND19bvYRauxthDg8E4eVNPm9bRUhr5JGeqH7FRFXQu5g=="
       crossorigin="anonymous" referrerpolicy="no-referrer">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/10.1.1/highlight.min.js"
-        integrity="sha512-lnOllyZZlRk/gQIyjS3+h+LUy54uyM4aGq2zbGc82KTvBlp/fodSpdh/pywPztpU9zUqHcJr+jP+a1zLa9oCJw=="
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.13.0/highlight.min.js"
+        integrity="sha512-Po6DCRuESTcraRGN10j53SfR1PXxRlCizr8lIyS7xgtJo+0zOuKAkNf67JEFS9Nky7xiYWEi3ZhBMOBMc3wzSg=="
         crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 <!-- and it's easy to individually load additional languages -->
 <script charset="UTF-8"
-        src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/10.1.1/languages/go.min.js"
-        integrity="sha512-fK9zJHMY1CT07rd0rzmZh4ehMmkePIZaZYk1CalalPpwb32rpR/VTIoinOq5IXWrsrNakPkeLErSkjOM0CtMkw=="
+        src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.13.0/languages/go.min.js"
+        integrity="sha512-15WvPQXCkx9DzyZoyCJgAKbysRRRwz34ohOYtQFVT78K5nK1rVKWJlo0zPs4MtKUin2fVuTBvU8Y6yOOBCo5/g=="
         crossorigin="anonymous" referrerpolicy="no-referrer"
         async></script>
 
@@ -65,7 +65,11 @@ document.addEventListener('DOMContentLoaded', function(event) {
   function handle(block) {
     addLangData(block);
     addBadge(block)
-    hljs.highlightBlock(block);
+    // Rouge pre-renders <span> markup inside the block. highlight.js only
+    // reads the text anyway, but v11 warns about HTML inside a code block,
+    // so hand it the plain text.
+    block.textContent = block.textContent;
+    hljs.highlightElement(block);
   }
 
   for (var i = 0; i < els.length; i++) {
