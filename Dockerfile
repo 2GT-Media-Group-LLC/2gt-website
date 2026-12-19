@@ -1,5 +1,6 @@
 FROM nginx:alpine
 COPY _site/ /usr/share/nginx/html
+COPY docker/security-headers.conf /etc/nginx/conf.d/security-headers.conf
 
 ENV PRODUCTION=true
 

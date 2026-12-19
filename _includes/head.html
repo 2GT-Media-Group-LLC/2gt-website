@@ -6,8 +6,18 @@
   {%- seo -%}
   <link rel="icon" href="{{ site.favicon }}">
   <link rel="canonical" href="{{ site.url }}">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/typeface-noto-sans@0.0.72/index.min.css">
+  <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css"
+        integrity="sha512-SfTiTlX6kk+qitfevl/7LibUOeJWlt9rbyDn92a1DqWOw9vWG2MFoays0sgObmWazO5BQPiFucnnEAjpAB+/Sw=="
+        crossorigin="anonymous" referrerpolicy="no-referrer">
+  {%- comment -%}
+    The package's own index.css, not jsDelivr's index.min.css: jsDelivr
+    minifies on the fly, so the bytes (and the SRI hash) of .min.css can change.
+  {%- endcomment %}
+  <link rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/typeface-noto-sans@0.0.72/index.css"
+        integrity="sha512-T+nU1nFMlu0jY1J0HKP8Ps2M+dSvZGZd+pmZDxwkO5zuFYeMnsQ1S+BYfTVTtHrIYaPcmL8BideHDRXT2yoSLA=="
+        crossorigin="anonymous" referrerpolicy="no-referrer">
   <link rel="stylesheet" href="{{ "/assets/css/main.css" | relative_url }}">
   <script src="{{ "/assets/js/main.js" | relative_url }}"></script>
   {%- feed_meta -%}

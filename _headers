@@ -1,0 +1,18 @@
+# Security headers for every response, applied by Cloudflare (Workers static
+# assets read this file from _site/). Jekyll skips files that start with "_"
+# unless they're listed under include: in _config.yml.
+#
+# Keep these in step with docker/security-headers.conf, which sets the same
+# headers on the nginx Docker image.
+#
+# The Content-Security-Policy only restricts framing, plugins and <base>. It
+# doesn't restrict scripts yet: the theme relies on inline scripts and the site
+# loads Google Analytics, Google Translate and YouTube embeds, so a script
+# policy needs testing on its own before it's switched on.
+/*
+  Strict-Transport-Security: max-age=31536000
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: SAMEORIGIN
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
+  Content-Security-Policy: frame-ancestors 'self'; object-src 'none'; base-uri 'self'
